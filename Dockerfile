@@ -20,6 +20,9 @@ RUN sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
  && printf 'ServerName localhost\nServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-available/zz-hardening.conf \
  && a2enconf zz-hardening
 
+# Debian's Apache maps /icons/ to its own icon folder; remove that so our /icons/ files are served.
+RUN sed -ri "/Alias \/icons\//d" /etc/apache2/mods-available/alias.conf
+
 WORKDIR /var/www/html
 COPY --from=vendor /app /var/www/html
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
