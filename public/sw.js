@@ -1,13 +1,13 @@
 /* View Sales service worker.
    Caches only static files (css, js, fonts, icons). Pages and data are NEVER cached,
    so business information is not stored on the phone by the service worker. */
-const VERSION = 'view-sales-v2';
-const STATIC_PREFIXES = ['/vendor/', '/icons/'];
+const VERSION = 'view-sales-v3';
+const STATIC_PREFIXES = ['/vendor/', '/app-icons/'];
 const APP_PREFIXES = ['/css/', '/js/']; // our own design and scripts: always fetch the newest first
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => cache.addAll(['/offline.html', '/icons/icon-192.png'])).then(() => self.skipWaiting())
+    caches.open(VERSION).then((cache) => cache.addAll(['/offline.html', '/app-icons/icon-192.png'])).then(() => self.skipWaiting())
   );
 });
 

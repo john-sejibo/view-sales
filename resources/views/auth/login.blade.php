@@ -15,8 +15,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="View Sales">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('icons/favicon-48.png') }}">
-  <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('app-icons/favicon-48.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('app-icons/apple-touch-icon.png') }}">
   <script src="{{ asset('js/pwa.js') }}?v={{ @filemtime(public_path('js/pwa.js')) ?: 1 }}" defer></script>
 </head>
 <body>
