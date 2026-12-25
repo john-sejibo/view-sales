@@ -35,6 +35,6 @@
     @forelse($expenses as $e)<tr><td>{{ $e->category }}</td><td class="num">{{ money($e->tot) }}</td></tr>
     @empty <tr><td colspan="2" class="text-muted text-center py-4">No expenses in this period.</td></tr> @endforelse</tbody></table></div></div></div>
 </div>
-<script type="application/json" id="chart-report">@json(['labels' => array_column($daily, 'label'), 'sales' => array_column($daily, 'sales'), 'profit' => array_column($daily, 'profit')])</script>
+<script type="application/json" id="chart-report">{!! json_encode(['labels' => array_column($daily, 'label'), 'sales' => array_column($daily, 'sales'), 'profit' => array_column($daily, 'profit')], JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endsection
 @push('scripts')<script src="{{ asset('vendor/chartjs/chart.umd.js') }}"></script>@endpush

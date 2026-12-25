@@ -21,18 +21,18 @@
   </div>
   @endif
   <div class="col-6 col-md-4 {{ $showProfit ? 'col-xl-2' : 'col-xl-3' }}">
-    <div class="card kpi"><span class="ico ico-violet"><i class="bi bi-cash-stack"></i></span>
+    <div class="card kpi"><span class="ico ico-green"><i class="bi bi-cash-stack"></i></span>
       <div class="label">Sales today</div><div class="value">{{ money($today['net_sales']) }}</div>
       <div class="sub">{{ $today['sales_count'] }} sale(s)</div></div>
   </div>
   <div class="col-6 col-md-4 {{ $showProfit ? 'col-xl-2' : 'col-xl-3' }}">
-    <div class="card kpi"><span class="ico ico-aqua"><i class="bi bi-calendar-month"></i></span>
+    <div class="card kpi"><span class="ico ico-blue"><i class="bi bi-calendar-month"></i></span>
       <div class="label">Sales this month</div><div class="value">{{ money($m['net_sales']) }}</div>
       <div class="sub">{{ $m['sales_count'] }} sale(s)</div></div>
   </div>
   @if($showProfit)
   <div class="col-6 col-md-4 col-xl-2">
-    <div class="card kpi"><span class="ico ico-coral"><i class="bi bi-wallet2"></i></span>
+    <div class="card kpi"><span class="ico ico-red"><i class="bi bi-wallet2"></i></span>
       <div class="label">Expenses</div><div class="value">{{ money($m['expenses']) }}</div>
       <div class="sub">This month</div></div>
   </div>
@@ -110,7 +110,7 @@
 </div></div>
 @endif
 
-<script type="application/json" id="chart-trend">{!! json_encode(['labels' => array_column($daily, 'label'), 'sales' => array_column($daily, 'sales'), 'profit' => array_column($daily, 'profit'), 'showProfit' => $showProfit]) !!}</script>
-<script type="application/json" id="chart-pay">{!! json_encode(['labels' => $payments->map(function ($p) { return config('business.payment_methods')[$p->payment_method] ?? $p->payment_method; })->values(), 'values' => $payments->pluck('tot')->map(function ($v) { return (int) $v; })->values()]) !!}</script>
+<script type="application/json" id="chart-trend">{!! json_encode(['labels' => array_column($daily, 'label'), 'sales' => array_column($daily, 'sales'), 'profit' => array_column($daily, 'profit'), 'showProfit' => $showProfit], JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+<script type="application/json" id="chart-pay">{!! json_encode(['labels' => $payments->map(fn ($p) => config('business.payment_methods')[$p->payment_method] ?? $p->payment_method)->values(), 'values' => $payments->pluck('tot')->map(fn ($v) => (int) $v)->values()], JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endsection
 @push('scripts')<script src="{{ asset('vendor/chartjs/chart.umd.js') }}"></script>@endpush
